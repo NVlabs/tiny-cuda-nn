@@ -121,14 +121,14 @@ base_nvcc_flags = [
 	"-U__CUDA_NO_HALF2_OPERATORS__",
 ]
 
+# Host code includes PyTorch's headers, which require C++20 since PyTorch 2.14, so let
+# PyTorch's BuildExtension pick the host standard. Only nvcc is pinned to `cpp_standard`.
+base_cflags = []
 if os.name == "posix":
-	base_cflags = [f"-std=c++{cpp_standard}"]
 	base_nvcc_flags += [
 		"-Xcompiler=-Wno-float-conversion",
 		"-Xcompiler=-fno-strict-aliasing",
 	]
-elif os.name == "nt":
-	base_cflags = [f"/std:c++{cpp_standard}"]
 
 
 # Some containers set this to contain old architectures that won't compile. We only need the one installed in the machine.
